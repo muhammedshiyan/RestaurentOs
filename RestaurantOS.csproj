@@ -1,4 +1,10 @@
+<<<<<<< HEAD
 <Project Sdk="Microsoft.NET.Sdk">
+=======
+﻿
+<Project Sdk="Microsoft.NET.Sdk">
+
+>>>>>>> origin/main
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -9,6 +15,7 @@
     <RootNamespace>RestaurantOS</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
+<<<<<<< HEAD
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
@@ -22,4 +29,21 @@
     <None Update="Assets\Products\*.jpg"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
     <None Update="Assets\Products\*.png"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
   </ItemGroup>
+=======
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+  </ItemGroup>
+
+  <!-- Copy product photographs to the application output directory -->
+  <ItemGroup>
+    <None Update="Assets\Products\*.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Products\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+>>>>>>> origin/main
 </Project>

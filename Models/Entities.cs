@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 namespace RestaurantOS.Models;
+=======
+﻿namespace RestaurantOS.Models;
+>>>>>>> origin/main
 
 public sealed class Product
 {
@@ -64,6 +68,7 @@ public sealed class SaleItem
     public decimal LineTotal { get; set; }
 }
 
+<<<<<<< HEAD
 
 
 /// <summary>Single-restaurant configuration. Currency defaults to Indian Rupee.</summary>
@@ -92,3 +97,5 @@ public sealed class AppSetting
     public string Value { get; set; } = string.Empty;
     public DateTime UpdatedAtUtc { get; set; } = DateTime.UtcNow;
 }
+=======
+>>>>>>> origin/main

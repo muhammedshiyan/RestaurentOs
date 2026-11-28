@@ -1,7 +1,11 @@
 <Application x:Class="RestaurantOS.App"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+<<<<<<< HEAD
 >
+=======
+ Startup="Application_Startup">
+>>>>>>> origin/main
  <Application.Resources>
   <Color x:Key="WindowColor">#11110F</Color>
   <Color x:Key="PanelColor">#242422</Color>

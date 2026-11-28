@@ -7,8 +7,13 @@ namespace RestaurantOS.Views;
 
 public partial class ProductManagementWindow : Window
 {
+<<<<<<< HEAD
     private readonly ProductService _service;
     public ProductManagementWindow(ProductService service) { _service = service; InitializeComponent(); Loaded += async (_, _) => await LoadAsync(); }
+=======
+    private readonly ProductService _service = new();
+    public ProductManagementWindow() { InitializeComponent(); Loaded += async (_, _) => await LoadAsync(); }
+>>>>>>> origin/main
 
     private async Task LoadAsync()
     {
