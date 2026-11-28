@@ -5,7 +5,11 @@ using RestaurantOS.Data;
 
 namespace RestaurantOS;
 
+<<<<<<< HEAD
 public partial class App : Application
+=======
+public partial class App : System.Windows.Application
+>>>>>>> 3a1f0a2 (feat(products): implement menu and product management module)
 {
     private async void Application_Startup(object sender, StartupEventArgs e)
     {

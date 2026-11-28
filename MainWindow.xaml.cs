@@ -8,6 +8,10 @@ using System.Windows.Media;
 using Microsoft.EntityFrameworkCore;
 using RestaurantOS.Data;
 using RestaurantOS.Models;
+<<<<<<< HEAD
+=======
+using RestaurantOS.Views;
+>>>>>>> 3a1f0a2 (feat(products): implement menu and product management module)
 
 namespace RestaurantOS;
 
@@ -125,9 +129,16 @@ public partial class MainWindow : Window
 
     private void RefreshTotals()
     {
+<<<<<<< HEAD
         SubtotalText.Text = Subtotal.ToString("C");
         TaxText.Text = Tax.ToString("C");
         TotalText.Text = Total.ToString("C");
+=======
+        var culture = System.Globalization.CultureInfo.GetCultureInfo("en-IN");
+        SubtotalText.Text = Subtotal.ToString("C2", culture);
+        TaxText.Text = Tax.ToString("C2", culture);
+        TotalText.Text = Total.ToString("C2", culture);
+>>>>>>> 3a1f0a2 (feat(products): implement menu and product management module)
     }
 
     private async void Checkout_Click(object sender, RoutedEventArgs e)
@@ -138,7 +149,11 @@ public partial class MainWindow : Window
             return;
         }
 
+<<<<<<< HEAD
         var confirmation = MessageBox.Show($"Complete this {_orderType.ToLowerInvariant()} order?\n\nSubtotal: {Subtotal:C}\nTax (5%): {Tax:C}\nTotal: {Total:C}",
+=======
+        var confirmation = MessageBox.Show($"Complete this {_orderType.ToLowerInvariant()} order?\n\nSubtotal: {Subtotal.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))}\nTax (5%): {Tax.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))}\nTotal: {Total.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))}",
+>>>>>>> 3a1f0a2 (feat(products): implement menu and product management module)
             "Confirm payment", MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (confirmation != MessageBoxResult.Yes) return;
 
@@ -166,7 +181,11 @@ public partial class MainWindow : Window
             db.Sales.Add(sale);
             await db.SaveChangesAsync();
             await transaction.CommitAsync();
+<<<<<<< HEAD
             MessageBox.Show($"Sale #{sale.Id} saved successfully.\nTotal paid: {sale.Total:C}", "Payment completed", MessageBoxButton.OK, MessageBoxImage.Information);
+=======
+            MessageBox.Show($"Sale #{sale.Id} saved successfully.\nTotal paid: {sale.Total.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))}", "Payment completed", MessageBoxButton.OK, MessageBoxImage.Information);
+>>>>>>> 3a1f0a2 (feat(products): implement menu and product management module)
             _cart.Clear();
             RefreshTotals();
         }
@@ -189,15 +208,29 @@ public partial class MainWindow : Window
         document.Blocks.Add(new Paragraph(new Run("RESTAURANTOS")) { FontSize = 20, FontWeight = FontWeights.Bold, TextAlignment = TextAlignment.Center });
         document.Blocks.Add(new Paragraph(new Run($"{DateTime.Now:g}  |  {_orderType}")) { TextAlignment = TextAlignment.Center });
         document.Blocks.Add(new Paragraph(new Run("----------------------------------------")));
+<<<<<<< HEAD
         foreach (var line in _cart) document.Blocks.Add(new Paragraph(new Run($"{line.Quantity} x {line.Product.Name}    {line.LineTotal:C}")));
         document.Blocks.Add(new Paragraph(new Run($"Subtotal: {Subtotal:C}\nTax: {Tax:C}\nTOTAL: {Total:C}")) { FontWeight = FontWeights.Bold });
+=======
+        foreach (var line in _cart) document.Blocks.Add(new Paragraph(new Run($"{line.Quantity} x {line.Product.Name}    {line.LineTotal.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))}")));
+        document.Blocks.Add(new Paragraph(new Run($"Subtotal: {Subtotal.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))}\nTax: {Tax.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))}\nTOTAL: {Total.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))}")) { FontWeight = FontWeights.Bold });
+>>>>>>> 3a1f0a2 (feat(products): implement menu and product management module)
         document.Blocks.Add(new Paragraph(new Run("Thank you. Please visit again!")) { TextAlignment = TextAlignment.Center });
         document.PageWidth = 300;
         document.PageHeight = 700;
         dialog.PrintDocument(((IDocumentPaginatorSource)document).DocumentPaginator, "RestaurantOS receipt");
     }
 
+<<<<<<< HEAD
     private void ProductsNav_Click(object sender, RoutedEventArgs e) => ShowModule("Products", "Manage menu products and selling prices. Product catalogue is shown in the main workspace.");
+=======
+    private void ProductsNav_Click(object sender, RoutedEventArgs e)
+    {
+        var window = new ProductManagementWindow { Owner = this };
+        window.ShowDialog();
+        _ = LoadProductsAsync();
+    }
+>>>>>>> 3a1f0a2 (feat(products): implement menu and product management module)
     private void InventoryNav_Click(object sender, RoutedEventArgs e) => ShowModule("Inventory", "Inventory management module. Stock ledger, purchase receiving and low-stock alerts are planned for the next implementation phase.");
     private async void SalesNav_Click(object sender, RoutedEventArgs e)
     {
@@ -206,7 +239,11 @@ public partial class MainWindow : Window
             await using var db = new RestaurantDbContext();
             var count = await db.Sales.CountAsync();
             var today = await db.Sales.Where(s => s.CreatedAt.Date == DateTime.Today).SumAsync(s => (decimal?)s.Total) ?? 0m;
+<<<<<<< HEAD
             ShowModule("Sales", $"Saved sales: {count}\nToday's revenue: {today:C}\n\nSales are stored in the local SQL Server database.");
+=======
+            ShowModule("Sales", $"Saved sales: {count}\nToday's revenue: {today.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))}\n\nSales are stored in the local SQL Server database.");
+>>>>>>> 3a1f0a2 (feat(products): implement menu and product management module)
         }
         catch (Exception ex) { ShowModule("Sales", "Unable to load sales: " + ex.Message); }
     }
@@ -217,7 +254,11 @@ public partial class MainWindow : Window
             await using var db = new RestaurantDbContext();
             var count = await db.Sales.CountAsync(s => s.CreatedAt.Date == DateTime.Today);
             var revenue = await db.Sales.Where(s => s.CreatedAt.Date == DateTime.Today).SumAsync(s => (decimal?)s.Total) ?? 0m;
+<<<<<<< HEAD
             ShowModule("Reports", $"TODAY'S SUMMARY\n\nCompleted bills: {count}\nGross sales: {revenue:C}\n\nDetailed date-range reporting and exports are not included in this initial build.");
+=======
+            ShowModule("Reports", $"TODAY'S SUMMARY\n\nCompleted bills: {count}\nGross sales: {revenue.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))}\n\nDetailed date-range reporting and exports are not included in this initial build.");
+>>>>>>> 3a1f0a2 (feat(products): implement menu and product management module)
         }
         catch (Exception ex) { ShowModule("Reports", "Unable to load report: " + ex.Message); }
     }
