@@ -1,0 +1,49 @@
+using System.IO;
+using System.Windows;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using RestaurantOS.Infrastructure.Logging;
+using RestaurantOS.Data;
+using RestaurantOS.Infrastructure;
+
+namespace RestaurantOS;
+
+public partial class App : System.Windows.Application
+{
+    private IHost? _host;
+    public static IServiceProvider Services => ((App)Current)._host?.Services
+        ?? throw new InvalidOperationException("Application services are not initialized.");
+
+    protected override async void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        try
+        {
+            _host = Host.CreateDefaultBuilder()
+                .ConfigureLogging(logging => { logging.ClearProviders(); logging.AddFileLogger(); })
+                .ConfigureServices((context, services) => services.AddRestaurantOS(context.Configuration))
+                .Build();
+            await _host.StartAsync();
+            await Services.GetRequiredService<DatabaseInitializer>().InitializeAsync();
+            var window = Services.GetRequiredService<MainWindow>();
+            MainWindow = window;
+            window.Show();
+        }
+        catch (Exception ex)
+        {
+            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RestaurantOS", "Logs");
+            Directory.CreateDirectory(folder);
+            var logPath = Path.Combine(folder, "startup-error.log");
+            await File.WriteAllTextAsync(logPath, ex.ToString());
+            MessageBox.Show($"RestaurantOS could not start.\n\n{ex.Message}\n\nFull details: {logPath}", "Startup error", MessageBoxButton.OK, MessageBoxImage.Error);
+            Shutdown(1);
+        }
+    }
+
+    protected override async void OnExit(ExitEventArgs e)
+    {
+        if (_host is not null) { using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5)); await _host.StopAsync(timeout.Token); _host.Dispose(); }
+        base.OnExit(e);
+    }
+}

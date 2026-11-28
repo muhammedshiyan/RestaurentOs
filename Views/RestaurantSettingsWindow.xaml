@@ -1,0 +1,14 @@
+<Window x:Class="RestaurantOS.Views.RestaurantSettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Restaurant Settings" Width="720" Height="760" MinHeight="650" WindowStartupLocation="CenterOwner" Background="#171715" Foreground="White" FontFamily="Segoe UI">
+  <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="28">
+    <TextBlock Text="Restaurant settings" FontSize="27" FontWeight="Bold"/>
+    <TextBlock Text="Single restaurant · INR · India Standard Time" Foreground="#A5A59F" Margin="0,5,0,22"/>
+    <TextBlock Text="Restaurant name"/><TextBox x:Name="NameBox" Margin="0,5,0,12" Padding="9"/>
+    <TextBlock Text="Address"/><TextBox x:Name="AddressBox" Margin="0,5,0,12" Padding="9" Height="70" AcceptsReturn="True" TextWrapping="Wrap"/>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Phone"/><TextBox x:Name="PhoneBox" Margin="0,5,0,12" Padding="9"/></StackPanel><StackPanel Grid.Column="2"><TextBlock Text="Email"/><TextBox x:Name="EmailBox" Margin="0,5,0,12" Padding="9"/></StackPanel></Grid>
+    <TextBlock Text="GSTIN (optional)"/><TextBox x:Name="GstinBox" Margin="0,5,0,12" Padding="9" MaxLength="15"/>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Default tax rate (%)"/><TextBox x:Name="TaxBox" Margin="0,5,0,12" Padding="9"/></StackPanel><StackPanel Grid.Column="2"><TextBlock Text="Currency"/><TextBox Text="INR (₹)" IsReadOnly="True" Margin="0,5,0,12" Padding="9"/></StackPanel></Grid>
+    <TextBlock Text="Receipt footer"/><TextBox x:Name="FooterBox" Margin="0,5,0,20" Padding="9"/>
+    <TextBlock x:Name="StatusText" Foreground="#F2A365" TextWrapping="Wrap" Margin="0,0,0,12"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button Content="Close" Click="Close_Click" Padding="20,10" Margin="0,0,10,0"/><Button Content="Save settings" Click="Save_Click" Background="#F26A00" Foreground="White" BorderThickness="0" Padding="22,10" FontWeight="SemiBold"/></StackPanel>
+  </StackPanel></ScrollViewer>
+</Window>
